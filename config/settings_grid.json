@@ -1,0 +1,390 @@
+{
+  "schema_id": "teleion.grid.pacer_cloud_regime_router.v1",
+  "schema_version": "1.0.0",
+  "recorded_date": "2026-12-26",
+  "evidence_note": "All numeric operational thresholds, unit cost models, latency budgets, bootstrap counts, and state transitions live declaratively in this grid. Local CPU timings and benchmark accuracy are measured; cloud token USD rates and network overheads are modeled.",
+  "math_constants": {
+    "scale_max": 100.0,
+    "score_floor": 0.0,
+    "midpoint_divisor": 2.0,
+    "half_int_divisor": 2,
+    "epsilon": 1e-9,
+    "ms_per_second": 1000.0,
+    "tokens_per_k": 1000.0,
+    "queries_per_k": 1000.0,
+    "decimal_places_score": 2,
+    "decimal_places_ms": 3,
+    "decimal_places_usd": 6,
+    "digest_prefix_length": 16
+  },
+  "grid_axes": [
+    {
+      "name": "usable_confidence_floor_0_100",
+      "kind": "float_range",
+      "low": 50.0,
+      "high": 90.0,
+      "default": 70.0,
+      "step": 5.0,
+      "description": "Default analog usable confidence level (0 to 100) below which selective escalation triggers"
+    },
+    {
+      "name": "r0_direct_confidence_floor_0_100",
+      "kind": "float_range",
+      "low": 65.0,
+      "high": 95.0,
+      "default": 82.0,
+      "step": 2.0,
+      "description": "Confidence level (0 to 100) above which R0 deterministic local answers directly without R1 reranking"
+    },
+    {
+      "name": "hysteresis_margin_0_100",
+      "kind": "float_range",
+      "low": 2.0,
+      "high": 15.0,
+      "default": 6.0,
+      "step": 1.0,
+      "description": "Analog hysteresis deadband preventing rapid flapping between elevated burst and calm local states"
+    },
+    {
+      "name": "hysteresis_cooldown_steps",
+      "kind": "integer_range",
+      "low": 1,
+      "high": 10,
+      "default": 3,
+      "step": 1,
+      "description": "Minimum consecutive calm observations required before exiting elevated burst state"
+    },
+    {
+      "name": "burst_budget_ceiling_usd",
+      "kind": "float_range",
+      "low": 0.02,
+      "high": 50.0,
+      "default": 1.80,
+      "step": 0.10,
+      "description": "Hard modeled spend ceiling in USD for a routing window before circuit-breaker shedding activates"
+    },
+    {
+      "name": "burst_reserve_ratio",
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.40,
+      "default": 0.15,
+      "step": 0.05,
+      "description": "Fraction of spend ceiling reserved for critical low-confidence escalation under budget conservation"
+    },
+    {
+      "name": "organizer_freshness_trigger_0_100",
+      "kind": "float_range",
+      "low": 40.0,
+      "high": 85.0,
+      "default": 66.0,
+      "step": 2.0,
+      "description": "Rolling local confidence floor below which R3 large-context organizer refresh is scheduled"
+    },
+    {
+      "name": "organizer_drift_window_queries",
+      "kind": "integer_range",
+      "low": 4,
+      "high": 60,
+      "default": 16,
+      "step": 4,
+      "description": "Rolling query window size used to detect context staleness or fresh-phrasing drift"
+    },
+    {
+      "name": "organizer_chunk_token_budget",
+      "kind": "integer_range",
+      "low": 4000,
+      "high": 4000000,
+      "default": 256000,
+      "step": 64000,
+      "description": "Maximum token slice per organizer pass (up to 4,000,000 tokens for long-context cloud mode)"
+    },
+    {
+      "name": "organizer_backend_mode",
+      "kind": "choice",
+      "choices": [
+        "hierarchical_map_reduce_local",
+        "long_context_4m_cloud"
+      ],
+      "default": "hierarchical_map_reduce_local",
+      "description": "Execution backend for R3 organizer pass; defaults to offline local map-reduce when cloud API key is absent"
+    },
+    {
+      "name": "boundary_expansion_factor",
+      "kind": "float_range",
+      "low": 1.1,
+      "high": 2.0,
+      "default": 1.25,
+      "step": 0.05,
+      "description": "Multiplier applied when empirical optima saturate an axis boundary during automatic grid generation expansion"
+    }
+  ],
+  "grid_constraints": [
+    {
+      "constraint_id": "r0_above_usable_floor",
+      "left": "r0_direct_confidence_floor_0_100",
+      "operator": "gt",
+      "right": "usable_confidence_floor_0_100"
+    },
+    {
+      "constraint_id": "hysteresis_within_usable_floor",
+      "left": "usable_confidence_floor_0_100",
+      "operator": "gt",
+      "right": "hysteresis_margin_0_100"
+    }
+  ],
+  "ledger_lifecycle": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "state_machine": {
+    "initial_state": "CALM_LOCAL",
+    "states": [
+      "CALM_LOCAL",
+      "ELEVATED_BURST",
+      "BUDGET_CONSERVE",
+      "BUDGET_SHED_CLOSED",
+      "ORGANIZER_REFRESHING"
+    ],
+    "allowed_transitions": {
+      "CALM_LOCAL": [
+        "CALM_LOCAL",
+        "ELEVATED_BURST",
+        "BUDGET_CONSERVE",
+        "BUDGET_SHED_CLOSED",
+        "ORGANIZER_REFRESHING"
+      ],
+      "ELEVATED_BURST": [
+        "ELEVATED_BURST",
+        "CALM_LOCAL",
+        "BUDGET_CONSERVE",
+        "BUDGET_SHED_CLOSED",
+        "ORGANIZER_REFRESHING"
+      ],
+      "BUDGET_CONSERVE": [
+        "BUDGET_CONSERVE",
+        "BUDGET_SHED_CLOSED",
+        "ORGANIZER_REFRESHING",
+        "CALM_LOCAL"
+      ],
+      "BUDGET_SHED_CLOSED": [
+        "BUDGET_SHED_CLOSED",
+        "CALM_LOCAL"
+      ],
+      "ORGANIZER_REFRESHING": [
+        "CALM_LOCAL",
+        "BUDGET_CONSERVE",
+        "BUDGET_SHED_CLOSED"
+      ]
+    }
+  },
+  "regimes": {
+    "R0_DETERMINISTIC_LOCAL": {
+      "regime_id": "R0_DETERMINISTIC_LOCAL",
+      "short_label": "R0 Local",
+      "display_name": "R0 Deterministic Local Index",
+      "tier_index": 0,
+      "execution_kind": "measured_local_cpu",
+      "cost_basis": "recorded_zero_marginal_api",
+      "modeled_usd_per_1k_input_tokens": 0.0,
+      "modeled_usd_per_1k_output_tokens": 0.0,
+      "modeled_fixed_overhead_usd": 0.0,
+      "default_input_tokens": 380,
+      "default_output_tokens": 120,
+      "latency_budget_ms": 15.0,
+      "modeled_network_overhead_ms": 0.0,
+      "max_context_tokens": 8192,
+      "summary": "Pure-stdlib inverted index, revision lookup, and deterministic structural retrieval on local CPU at $0.00 marginal API spend."
+    },
+    "R1_CPU_EDGE_MICRO": {
+      "regime_id": "R1_CPU_EDGE_MICRO",
+      "short_label": "R1 CPU Edge",
+      "display_name": "R1 CPU Edge Micro-Worker",
+      "tier_index": 1,
+      "execution_kind": "measured_cpu_plus_modeled_edge",
+      "cost_basis": "modeled_cpu_edge_2026_12_26",
+      "modeled_usd_per_1k_input_tokens": 0.00018,
+      "modeled_usd_per_1k_output_tokens": 0.00054,
+      "modeled_fixed_overhead_usd": 0.00004,
+      "default_input_tokens": 1250,
+      "default_output_tokens": 320,
+      "latency_budget_ms": 120.0,
+      "modeled_network_overhead_ms": 18.0,
+      "max_context_tokens": 32768,
+      "summary": "Ultra-low-cost CPU micro-worker executing 4-axis reranking (Relevance, Reliability, Confidence, Novelty), 1-hop graph walk, and deterministic synthesis."
+    },
+    "R2_BURST_FRONTIER_REASONER": {
+      "regime_id": "R2_BURST_FRONTIER_REASONER",
+      "short_label": "R2 Burst Frontier",
+      "display_name": "R2 Burst Frontier Reasoner",
+      "tier_index": 2,
+      "execution_kind": "measured_verifier_plus_modeled_cloud",
+      "cost_basis": "modeled_frontier_cloud_2026_12_26",
+      "modeled_usd_per_1k_input_tokens": 0.0055,
+      "modeled_usd_per_1k_output_tokens": 0.0180,
+      "modeled_fixed_overhead_usd": 0.0012,
+      "default_input_tokens": 2800,
+      "default_output_tokens": 650,
+      "latency_budget_ms": 1800.0,
+      "modeled_network_overhead_ms": 640.0,
+      "max_context_tokens": 128000,
+      "summary": "Selective high-complexity cloud reasoning escalated strictly when R0/R1 confidence drops below usable floor (default 70/100) and hard spend ledger allows."
+    },
+    "R3_LARGE_CONTEXT_ORGANIZER": {
+      "regime_id": "R3_LARGE_CONTEXT_ORGANIZER",
+      "short_label": "R3 Context Organizer",
+      "display_name": "R3 Asynchronous Large-Context Organizer",
+      "tier_index": 3,
+      "execution_kind": "measured_local_mapreduce_or_modeled_4m",
+      "cost_basis": "modeled_4m_cloud_or_zero_local_2026_12_26",
+      "modeled_usd_per_1k_input_tokens": 0.0020,
+      "modeled_usd_per_1k_output_tokens": 0.0075,
+      "modeled_fixed_overhead_usd": 0.0040,
+      "default_input_tokens": 36000,
+      "default_output_tokens": 4200,
+      "latency_budget_ms": 8500.0,
+      "modeled_network_overhead_ms": 1850.0,
+      "max_context_tokens": 4000000,
+      "summary": "Periodic asynchronous consolidation pass (local hierarchical map-reduce today; pluggable 4M-token cloud organizer when credentialed) resolving contradictions and building cross-record alias bridges."
+    }
+  },
+  "router_tuning": {
+    "contradiction_escalation_floor_0_100": 35.0,
+    "budget_conserve_extra_drop_0_100": 14.0,
+    "static_threshold_confidence_0_100": 78.0,
+    "r1_sufficiency_floor_0_100": 70.0,
+    "shed_confidence_penalty_0_100": 8.0,
+    "organizer_amortization_window_queries": 120,
+    "r2_min_remaining_calls_warning": 2
+  },
+  "organizer_config": {
+    "top_k_retrieve": 5,
+    "min_token_length": 3,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "bm25_idf_floor": 0.5,
+    "lexical_weight": 0.44,
+    "alias_bridge_weight": 0.36,
+    "summary_bridge_weight": 0.20,
+    "hybrid_corroboration_bonus": 0.14,
+    "axis_relevance_weight": 0.46,
+    "axis_reliability_weight": 0.24,
+    "axis_freshness_weight": 0.16,
+    "axis_novelty_weight": 0.14,
+    "supersession_raw_discount": 0.18,
+    "supersession_stale_retrieval_boost_unorganized": 1.28,
+    "contradiction_confidence_penalty": 28.0,
+    "multi_hop_single_record_cap_0_100": 52.0,
+    "multi_hop_bridged_bonus_0_100": 26.0,
+    "r0_confidence_scale": 92.0,
+    "r0_margin_bonus_scale": 14.0,
+    "r0_unorganized_fresh_cap_0_100": 42.0,
+    "alias_saturation_token_count": 3.0,
+    "alias_distinct_entity_floor": 0.48,
+    "alias_single_token_discount": 0.20,
+    "alias_bigram_bonus_weight": 1.40,
+    "resolved_contention_score_0_100": 18.0,
+    "r1_confidence_gain_0_100": 18.0,
+    "r1_conflict_resolution_gain_0_100": 20.0,
+    "r1_multihop_coverage_gain_0_100": 24.0,
+    "r2_deep_resolution_floor_0_100": 90.0,
+    "r2_deep_resolution_ceiling_0_100": 97.0,
+    "r2_evidence_gain_0_100": 28.0,
+    "novelty_commodity_ratio": 0.15,
+    "novelty_high_base": 90.0,
+    "novelty_decay_slope": 72.0,
+    "novelty_floor": 18.0,
+    "tokens_per_word_ratio": 1.35,
+    "minimum_alias_weight_0_100": 62.0,
+    "strong_alias_weight_0_100": 86.0,
+    "high_contention_score_0_100": 76.0,
+    "low_contention_score_0_100": 12.0,
+    "default_reliability_active_0_100": 92.0,
+    "default_reliability_superseded_0_100": 34.0,
+    "default_freshness_active_0_100": 94.0,
+    "default_freshness_superseded_0_100": 24.0
+  },
+  "experiment_config": {
+    "random_seed": 20261226,
+    "bootstrap_resamples": 1000,
+    "confidence_level": 0.95,
+    "ci_lower_quantile": 0.025,
+    "ci_upper_quantile": 0.975,
+    "subsystem_count": 24,
+    "distractor_count": 24,
+    "standing_workload_count": 60,
+    "fresh_multihop_workload_count": 60,
+    "standing_direct_count": 30,
+    "standing_conflict_count": 30,
+    "fresh_paraphrase_count": 30,
+    "fresh_multihop_count": 30,
+    "fresh_multihop_transitive_count": 15,
+    "latency_budget_standing_ms": 180.0,
+    "latency_budget_fresh_ms": 950.0,
+    "latency_overrun_penalty_slope": 38.0,
+    "cost_reference_usd_per_query": 0.032,
+    "quality_weight_recall": 0.55,
+    "quality_weight_conflict_accuracy": 0.25,
+    "quality_weight_confidence_calibration": 0.20,
+    "composite_weight_quality": 0.45,
+    "composite_weight_fresh_recall": 0.25,
+    "composite_weight_cost_efficiency": 0.18,
+    "composite_weight_latency_compliance": 0.12,
+    "spend_brake_stress_ceiling_usd": 0.15,
+    "calibration_ideal_error_scale": 100.0,
+    "unorganized_r2_recovery_fraction": 0.62,
+    "organized_r2_recovery_fraction": 0.95,
+    "policy_ids": [
+      "always_local_r0",
+      "always_frontier_r2",
+      "static_threshold",
+      "pacer_adaptive_4regime"
+    ]
+  },
+  "dashboard_config": {
+    "desktop_viewport_width": 1280,
+    "desktop_viewport_height": 900,
+    "mobile_viewport_width": 390,
+    "mobile_viewport_height": 844,
+    "svg_chart_width": 760,
+    "svg_chart_height": 270,
+    "svg_ab_height": 240,
+    "default_daily_queries": 10000,
+    "min_daily_queries": 1000,
+    "max_daily_queries": 100000,
+    "step_daily_queries": 1000,
+    "default_fresh_mix_pct": 50,
+    "min_fresh_mix_pct": 0,
+    "max_fresh_mix_pct": 100,
+    "step_fresh_mix_pct": 5,
+    "default_daily_budget_usd": 40.0,
+    "min_daily_budget_usd": 2.0,
+    "max_daily_budget_usd": 250.0,
+    "step_daily_budget_usd": 2.0
+  },
+  "source_grounding": {
+    "savant_live_api_available": false,
+    "savant_audit_date": "2026-12-26",
+    "savant_env_var_checked": "SUBQ_API_KEY",
+    "savant_historical_recorded_date": "2026-11-23",
+    "savant_historical_files_packed": 547,
+    "savant_historical_prompt_tokens": 585912,
+    "savant_historical_completion_tokens": 16384,
+    "savant_historical_elapsed_seconds": 74.2,
+    "north_star_saved_recall_hits": 20,
+    "north_star_saved_recall_total": 20,
+    "north_star_fresh_recall_hits": 0,
+    "north_star_fresh_recall_total": 20,
+    "north_star_recorded_date": "2026-12-26",
+    "a100_tie_router_heldout_base_hits": 15,
+    "a100_tie_router_heldout_selective_hits": 16,
+    "a100_tie_router_heldout_total": 43,
+    "a100_tie_router_call_reduction_pct": 72.3,
+    "a100_recorded_date": "2026-11-24"
+  }
+}

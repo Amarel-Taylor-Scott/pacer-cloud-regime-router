@@ -1,0 +1,486 @@
+{
+  "artifact_sha256": {
+    "README.md": "1d562b950f7fb7138d478359a705712024d0f06c0684466579a3e2884b2c9411",
+    "config/settings_grid.json": "5c1cfa1b530edca1a4a80fc11e432d3a8c872862da6ea2e1fbf4ed71c0e5c8af",
+    "data/corpus_manifest.json": "f6dc729986a5e0bb103d5708d25589abb3b3f2effbefd2bdad794c8b9049706d",
+    "docs/PACER_CLOUD_DESIGN.md": "2379b700af8224c2c267f9c141191086a56d42663bc7d4b9dd3706785d47dfeb",
+    "pyproject.toml": "2ff9d9926d1e4ca3fe375ea31e7f614d90c95b2713fdc86dc2e0a711f2d02913",
+    "reports/experiment_results.json": "56d34698e18e99b2b1ea4162530631b995cae2185affb802bc3fe772d95892e1",
+    "src/__init__.py": "597f118f44c785f17e56dcf5102983d1bc73d15a4a58a5a3009b4d58341706fa",
+    "src/context_organizer.py": "aa6e20b69903178987c16930ed6e539e9937f615f9f9b33941f9dda020aa5221",
+    "src/dashboard_builder.py": "80dabb02890f82fa1432ad4b1f09c4151d5c665a368628f5b296b9b6d949d6b8",
+    "src/experiment_runner.py": "5e4747011e4c343dcc1dfd068b70346fe10ef4483b3203163a9969f04222254f",
+    "src/grid_runtime.py": "dfd9dc79a48030345b57fcfb668791d91ab5a6e3667e6fe1b228357d444d2ed6",
+    "src/regime_router.py": "82ed8750fab5940f2f0e62b74beb33ac8314cabbe24ea6039d63eb8c69847505",
+    "tests/test_conformance.py": "434cbdf27bf744cb54bb4bc824aa4430a2e207ef93a1704ebd05110f527550bf",
+    "tests/test_context_organizer.py": "5313edb01bfd007bba0990162282cd292cfa66ec6e5fd98d7d94000c9c13f730",
+    "tests/test_regime_router.py": "9a6bedbfde9a61d6898cb7d6fb36781012d48b25053ffd64546a1e8d1653ec5b",
+    "views/REGIME_DASHBOARD.html": "470b984e7676c7b56ec1eb80fb564cf19274be417a93c87a3b27662e09f3f237"
+  },
+  "conformance_gates": {
+    "analog_language_and_evidence_label_gate": "verified_0_violations",
+    "domain_agnostic_naming_gate": "verified_0_violations",
+    "playwright_offline_dashboard_desktop_1280x900": "verified_0_console_errors_0_external_calls_0_overflow",
+    "playwright_offline_dashboard_mobile_390x844": "verified_0_console_errors_0_external_calls_0_overflow",
+    "zero_em_dash_gate": "verified_0_occurrences",
+    "zero_hardcoded_values_ast_gate": "verified_0_violations"
+  },
+  "controlled_experiment_summary": {
+    "corpus_digest_sha256": "f21aeceedf203fef662198074f1dd717507a2d53be664d9b9731db346e7f7c25",
+    "fresh_multihop_workload_count": 60,
+    "policies": {
+      "always_frontier_r2": {
+        "composite_utility_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 77.98,
+          "ci_low": 74.9,
+          "ci_width": 3.08,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 76.54,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "cost_efficiency_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 11.56,
+          "ci_low": 11.56,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 11.56,
+          "measurement_kind": "modeled",
+          "sample_count": 120
+        },
+        "fresh_phrasing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 91.25,
+          "ci_width": 8.75,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 96.25,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        },
+        "latency_compliance_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 60.17,
+          "ci_low": 42.3,
+          "ci_width": 17.88,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 51.23,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "measured_mean_local_cpu_ms": 2.135,
+        "modeled_savings_vs_always_frontier_pct": 0.0,
+        "modeled_total_usd": 3.396,
+        "modeled_usd_per_1k_queries": 28.3,
+        "quality_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 98.84,
+          "ci_low": 95.2,
+          "ci_width": 3.64,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 97.28,
+          "measurement_kind": "measured",
+          "sample_count": 120
+        },
+        "regime_counts": {
+          "R0_DETERMINISTIC_LOCAL": 0,
+          "R1_CPU_EDGE_MICRO": 0,
+          "R2_BURST_FRONTIER_REASONER": 120,
+          "R3_LARGE_CONTEXT_ORGANIZER": 1
+        },
+        "standing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 100.0,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 100.0,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        }
+      },
+      "always_local_r0": {
+        "composite_utility_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 95.43,
+          "ci_low": 90.94,
+          "ci_width": 4.49,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 93.42,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "cost_efficiency_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 100.0,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 100.0,
+          "measurement_kind": "modeled",
+          "sample_count": 120
+        },
+        "fresh_phrasing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 88.33,
+          "ci_low": 73.33,
+          "ci_width": 15.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 81.25,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        },
+        "latency_compliance_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 100.0,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 100.0,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "measured_mean_local_cpu_ms": 1.87,
+        "modeled_savings_vs_always_frontier_pct": 100.0,
+        "modeled_total_usd": 0.0,
+        "modeled_usd_per_1k_queries": 0.0,
+        "quality_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 93.49,
+          "ci_low": 87.3,
+          "ci_width": 6.18,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 90.59,
+          "measurement_kind": "measured",
+          "sample_count": 120
+        },
+        "regime_counts": {
+          "R0_DETERMINISTIC_LOCAL": 120,
+          "R1_CPU_EDGE_MICRO": 0,
+          "R2_BURST_FRONTIER_REASONER": 0,
+          "R3_LARGE_CONTEXT_ORGANIZER": 1
+        },
+        "standing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 100.0,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 100.0,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        }
+      },
+      "pacer_adaptive_4regime": {
+        "composite_utility_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 97.69,
+          "ci_low": 93.85,
+          "ci_width": 3.84,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 96.02,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "cost_efficiency_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 92.94,
+          "ci_low": 82.44,
+          "ci_width": 10.5,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 87.66,
+          "measurement_kind": "modeled",
+          "sample_count": 120
+        },
+        "fresh_phrasing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 90.83,
+          "ci_width": 9.17,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 95.83,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        },
+        "latency_compliance_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 100.0,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 100.0,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "measured_mean_local_cpu_ms": 2.048,
+        "modeled_savings_vs_always_frontier_pct": 86.05,
+        "modeled_total_usd": 0.473824,
+        "modeled_usd_per_1k_queries": 3.948533,
+        "quality_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 99.15,
+          "ci_low": 94.89,
+          "ci_width": 4.26,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 97.25,
+          "measurement_kind": "measured",
+          "sample_count": 120
+        },
+        "regime_counts": {
+          "R0_DETERMINISTIC_LOCAL": 72,
+          "R1_CPU_EDGE_MICRO": 32,
+          "R2_BURST_FRONTIER_REASONER": 16,
+          "R3_LARGE_CONTEXT_ORGANIZER": 1
+        },
+        "standing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 100.0,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 100.0,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        }
+      },
+      "static_threshold": {
+        "composite_utility_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 91.17,
+          "ci_low": 85.51,
+          "ci_width": 5.66,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 88.44,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "cost_efficiency_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 72.73,
+          "ci_low": 56.52,
+          "ci_width": 16.21,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 64.62,
+          "measurement_kind": "modeled",
+          "sample_count": 120
+        },
+        "fresh_phrasing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 98.75,
+          "ci_low": 89.17,
+          "ci_width": 9.58,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 94.58,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        },
+        "latency_compliance_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 83.75,
+          "ci_low": 68.31,
+          "ci_width": 15.44,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 75.62,
+          "measurement_kind": "measured_plus_modeled",
+          "sample_count": 120
+        },
+        "measured_mean_local_cpu_ms": 2.032,
+        "modeled_savings_vs_always_frontier_pct": 60.0,
+        "modeled_total_usd": 1.3584,
+        "modeled_usd_per_1k_queries": 11.32,
+        "quality_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 98.41,
+          "ci_low": 93.96,
+          "ci_width": 4.45,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 96.48,
+          "measurement_kind": "measured",
+          "sample_count": 120
+        },
+        "regime_counts": {
+          "R0_DETERMINISTIC_LOCAL": 72,
+          "R1_CPU_EDGE_MICRO": 0,
+          "R2_BURST_FRONTIER_REASONER": 48,
+          "R3_LARGE_CONTEXT_ORGANIZER": 1
+        },
+        "standing_recall_0_100": {
+          "bootstrap_resamples": 1000,
+          "ci_high": 100.0,
+          "ci_low": 100.0,
+          "ci_width": 0.0,
+          "confidence_level": 0.95,
+          "evidence_date": "2026-12-26",
+          "mean": 100.0,
+          "measurement_kind": "measured",
+          "sample_count": 60
+        }
+      }
+    },
+    "results_digest_sha256": "5884846d3b6efd3e9dc5cfd65400103ffb08daaf44c6d249fadc643ea3da5ae4",
+    "standing_workload_count": 60,
+    "workload_count": 120
+  },
+  "organizer_ab_summary": {
+    "headline_lifts": {
+      "evidence_date": "2026-12-26",
+      "measurement_kind": "measured",
+      "pacer_fresh_phrasing_recall_lift_pts": 8.33,
+      "pacer_r2_calls_with_organizer": 16,
+      "pacer_r2_calls_without_organizer": 59,
+      "pacer_r2_escalation_reduction_pct": 72.88,
+      "r0_fresh_phrasing_recall_lift_pts": 43.75,
+      "r0_standing_recall_delta_pts": 25.0
+    },
+    "local_r0_with_organizer_fresh_recall": {
+      "bootstrap_resamples": 1000,
+      "ci_high": 88.33,
+      "ci_low": 73.33,
+      "ci_width": 15.0,
+      "confidence_level": 0.95,
+      "evidence_date": "2026-12-26",
+      "mean": 81.25,
+      "measurement_kind": "measured",
+      "sample_count": 60
+    },
+    "local_r0_with_organizer_standing_recall": {
+      "bootstrap_resamples": 1000,
+      "ci_high": 100.0,
+      "ci_low": 100.0,
+      "ci_width": 0.0,
+      "confidence_level": 0.95,
+      "evidence_date": "2026-12-26",
+      "mean": 100.0,
+      "measurement_kind": "measured",
+      "sample_count": 60
+    },
+    "local_r0_without_organizer_fresh_recall": {
+      "bootstrap_resamples": 1000,
+      "ci_high": 40.83,
+      "ci_low": 34.17,
+      "ci_width": 6.67,
+      "confidence_level": 0.95,
+      "evidence_date": "2026-12-26",
+      "mean": 37.5,
+      "measurement_kind": "measured",
+      "sample_count": 60
+    },
+    "local_r0_without_organizer_standing_recall": {
+      "bootstrap_resamples": 1000,
+      "ci_high": 81.67,
+      "ci_low": 69.17,
+      "ci_width": 12.5,
+      "confidence_level": 0.95,
+      "evidence_date": "2026-12-26",
+      "mean": 75.0,
+      "measurement_kind": "measured",
+      "sample_count": 60
+    },
+    "pacer_dynamic_r3_refresh_quality": {
+      "bootstrap_resamples": 1000,
+      "ci_high": 99.45,
+      "ci_low": 95.15,
+      "ci_width": 4.3,
+      "confidence_level": 0.95,
+      "evidence_date": "2026-12-26",
+      "mean": 97.58,
+      "measurement_kind": "measured",
+      "sample_count": 120
+    },
+    "pacer_dynamic_r3_triggers": 1,
+    "pacer_with_organizer_fresh_recall": {
+      "bootstrap_resamples": 1000,
+      "ci_high": 100.0,
+      "ci_low": 90.83,
+      "ci_width": 9.17,
+      "confidence_level": 0.95,
+      "evidence_date": "2026-12-26",
+      "mean": 95.83,
+      "measurement_kind": "measured",
+      "sample_count": 60
+    },
+    "pacer_without_organizer_fresh_recall": {
+      "bootstrap_resamples": 1000,
+      "ci_high": 93.75,
+      "ci_low": 80.0,
+      "ci_width": 13.75,
+      "confidence_level": 0.95,
+      "evidence_date": "2026-12-26",
+      "mean": 87.5,
+      "measurement_kind": "measured",
+      "sample_count": 60
+    },
+    "spend_brake_stress_probe": {
+      "ceiling_usd": 0.15,
+      "quality_0_100": {
+        "bootstrap_resamples": 1000,
+        "ci_high": 95.96,
+        "ci_low": 89.72,
+        "ci_width": 6.24,
+        "confidence_level": 0.95,
+        "evidence_date": "2026-12-26",
+        "mean": 93.01,
+        "measurement_kind": "measured",
+        "sample_count": 120
+      },
+      "shed_count": 12,
+      "spent_usd": 0.134224
+    }
+  },
+  "pytest_summary": {
+    "collected": 12,
+    "command": "pytest -v",
+    "evidence_date": "2026-12-26",
+    "failed": 0,
+    "measurement_kind": "measured",
+    "succeeded": 12
+  },
+  "queue_item": "Q-10",
+  "recorded_date": "2026-12-26",
+  "repository_path": ".",
+  "savant_4m_access_audit": {
+    "active_r3_backend": "hierarchical_map_reduce_local",
+    "env_var_checked": "SUBQ_API_KEY",
+    "evidence_date": "2026-12-26",
+    "historical_reference_recorded_2026_11_23": {
+      "completion_tokens": 16384,
+      "elapsed_seconds": 74.2,
+      "evidence_date": "2026-11-23",
+      "files_packed": 547,
+      "measurement_kind": "recorded",
+      "prompt_tokens": 585912
+    },
+    "live_api_available": false,
+    "live_paid_api_calls_made": 0,
+    "local_ollama_calls_made": 0,
+    "measurement_kind": "recorded"
+  },
+  "schema_id": "teleion.receipt.pacer_cloud_regime_router.v1",
+  "task_slug": "tele-pacer-cloud",
+  "verification_status": "verified_complete"
+}

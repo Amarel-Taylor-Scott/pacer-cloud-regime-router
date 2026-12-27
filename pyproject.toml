@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pacer-cloud-regime-router"
+version = "1.0.0"
+description = "Four-regime PACER adaptive compute and large-context organizer router with hard spend brakes and continuous 0 to 100 confidence evaluation"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
